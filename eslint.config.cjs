@@ -7,13 +7,15 @@
 //   { files: ["**/*.js"], languageOptions: { sourceType: "commonjs" } },
 // ]);
 
-import js from "@eslint/js";
-import globals from "globals";
+// import js from "@eslint/js";
+// import globals from "globals";
 
-export default [
+const js = require("@eslint/js")
+const globals =  require("globals")
+module.export = [
   {
     files: ["**/*.{js,mjs,cjs}"],
-    ...js.configs.recommended, // ✅ use built-in recommended config
+    ...js.configs.recommended, 
     languageOptions: {
       globals: globals.browser,
       sourceType: "commonjs",
