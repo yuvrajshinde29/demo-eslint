@@ -1,87 +1,48 @@
-const http =require("http");
-
-const server = http.createServer((req,res)=>{
-    if (req.url === "/" && req.method === "GET") {
-      res.end("hello http")
-    } else {
-      res.statusCode = 404;
-      res.end("404 - Page Not Found")
-    }
-})
-
-server.listen(8888,()=>{
-  console.log("server started.")
-})
-
-/* const express = require('express');
+require("dotenv").config();
+const express = require("express");
+const sequelize = require("./config/db_config");
+const Category = require("./Models/Category");
+const Product = require("./Models/Product");
+const categoryRouter = require("./routes/categoryRoute");
+const errorHandler = require("./middlewares/errorHandler");
+const productRouter = require("./routes/productRoute");
 const app = express();
 
-app.get('',(req,res)=>{
-  res.send('hello ');
-});
+app.use(express.json());
+app.use(express.urlencoded({ extended: true }));
 
-const port = 9999;
-app.listen(port,()=>{
-  console.log('Server started..');
-});
- */
-/* const myPromise = new Promise((resolve, reject) => {
-  let success = false;
-  if (success) {
-    resolve("Promise resolved");
-  } else {
-    reject("promise rejected");
-  }
-});
+let startServer = async () => {
+  await sequelize.authenticate();
+  console.log("db connected");
 
-myPromise
-  .then((res) => console.log(res))
-  .catch((err) => console.log(err))
-  .finally(() => console.log("promise completed"));
- */
+  Category.hasMany(Product,{foreignKey:'categoryId', as: 'product'});
+  Product.belongsTo(Category,{foreignKey:'categoryId',as:'category'});
 
-// promise chaining
-/* new Promise((resolve) => {
-  setTimeout(() => {
-    resolve(10);
-  }, 2000);
-})
-  .then((res) => res * 2)
-  .then((res) => res * 3)
-  .then((res) => console.log(res))
-  .catch((err) => console.log(err.message))
-  .finally(() => console.log("promise Completed"));
-   */
-/* 
-function fetchData() {
-  return new Promise((resolve, reject) => {
-    setTimeout(() => {
-      resolve("data feteched successfully!");
-    }, 2000);
+  await sequelize.sync({alter:true});
+  console.log("tables created...");
+  //---
+  app.use((req, res, next) => {
+    console.log(`${req.method} : ${req.originalUrl}`);
+
+    next();
   });
-}
 
-const iife =(async function getData() {
-  try {
-    const data = await fetchData();
-    console.log(data);
-  } catch (error) {
-    console.log(error.message);
-  }
-})();
-// getData();
-iife
+  //-------routes----------
+  app.use("/api/category", categoryRouter);
+  app.use('/api/product',productRouter)
+  //Global error handler
+  app.use("/api", errorHandler);
+
+  const port = process.env.SERVER_PORT;
+  app.listen(port, (err) => {
+    if (err) {
+      console.log(`Error : ${err.message}
+        stack : ${err.stack}`);
+    }
+    console.log(`server started on ${port}...`);
+  });
+};
+startServer();
 
 
- */
-
-/* 
-const p1 = Promise.resolve("a")
-const p2 = Promise.reject("b")
-const p3 = Promise.resolve("c")
-
-Promise.any([p1,p2,p3])
-.then(res=>console.log(res))
-.catch(err=>console.log(err))
-
- */
+//duplicate check 

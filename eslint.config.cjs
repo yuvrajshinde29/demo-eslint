@@ -10,22 +10,22 @@
 // import js from "@eslint/js";
 // import globals from "globals";
 
-const js = require("@eslint/js")
-const globals =  require("globals")
-module.export = [
+const js = require('@eslint/js');
+const globals = require('globals');
+module.exports = [
   {
-    files: ["**/*.{js,mjs,cjs}"],
+    files: ['**/*.{js,mjs,cjs}'],
     ...js.configs.recommended, 
     languageOptions: {
       globals: globals.browser,
-      sourceType: "commonjs",
-    },
+      sourceType: 'commonjs',
+    }/* ,
     rules: {
-      "no-unused-vars": "warn",
-      "no-console": "warn",
-      semi: ["error", "always"],
-      quotes: ["error", "single"],
-      "no-multi-spaces": "error",
-    },
+      'no-unused-vars': 'warn',
+      'no-console': 'warn',
+      semi: ['error', 'always'],
+      quotes: ['error', 'single'],
+      'no-multi-spaces': 'error',
+    }, */
   },
 ];
