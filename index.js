@@ -1,3 +1,5 @@
+  /* global process */
+
 require("dotenv").config();
 const express = require("express");
 const sequelize = require("./config/db_config");
@@ -6,6 +8,8 @@ const Product = require("./Models/Product");
 const categoryRouter = require("./routes/categoryRoute");
 const errorHandler = require("./middlewares/errorHandler");
 const productRouter = require("./routes/productRoute");
+const userRouter = require("./routes/userRoute");
+const authRouter = require("./routes/authRoute");
 const app = express();
 
 app.use(express.json());
@@ -26,10 +30,13 @@ let startServer = async () => {
 
     next();
   });
-
+ 
   //-------routes----------
   app.use("/api/category", categoryRouter);
   app.use('/api/product',productRouter)
+  app.use('/api/user',userRouter)
+  app.use('/api/auth',authRouter)
+
   //Global error handler
   app.use("/api", errorHandler);
 

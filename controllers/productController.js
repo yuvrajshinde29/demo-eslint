@@ -41,7 +41,7 @@ exports.createProduct = asyncHandler(async (req, res) => {
 
   const category = await Category.findByPk(categoryId);
   if (!category) return res.status(404).json({ error: "category not found" });
-
+  //check if product already exist
   const product = await category.createProduct({ name, quantity, price });
 
   if (!product) return res.status(400).json({ error: "Product Not added." });

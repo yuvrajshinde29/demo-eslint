@@ -2,10 +2,10 @@ const Category = require("../Models/Category");
 const asyncHandler = require("express-async-handler");
 //method: post :/api/category
 exports.createCategory = asyncHandler(async (req, res) => {
-  const { name } = req.body;
+  let { name } = req.body;
   name = name.trim();
   if (!name) return res.status(400).json({ error: "Category is is required" });
-
+  //check category is already exist
   let category = await Category.create({ name });
   res.status(201).json(category);
 });
