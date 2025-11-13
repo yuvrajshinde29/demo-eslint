@@ -1,4 +1,4 @@
-  /* global process */
+/* global process */
 
 require("dotenv").config();
 const express = require("express");
@@ -15,30 +15,32 @@ const app = express();
 app.use(express.json());
 app.use(express.urlencoded({ extended: true }));
 
-let startServer = async () => {
+(async () => {
   await sequelize.authenticate();
   console.log("db connected");
 
-  Category.hasMany(Product,{foreignKey:'categoryId', as: 'product'});
-  Product.belongsTo(Category,{foreignKey:'categoryId',as:'category'});
+  Category.hasMany(Product, { foreignKey: "categoryId", as: "product" });
+  Product.belongsTo(Category, { foreignKey: "categoryId", as: "category" });
 
-  await sequelize.sync({alter:true});
+  await sequelize.sync({ alter: true });
   console.log("tables created...");
   //---
   app.use((req, res, next) => {
     console.log(`${req.method} : ${req.originalUrl}`);
-
     next();
   });
- 
+
   //-------routes----------
   app.use("/api/category", categoryRouter);
-  app.use('/api/product',productRouter)
-  app.use('/api/user',userRouter)
-  app.use('/api/auth',authRouter)
+  app.use("/api/product", productRouter);
+  app.use("/api/user", userRouter);
+  app.use("/api/auth", authRouter);
 
   //Global error handler
   app.use("/api", errorHandler);
+
+  let a;
+  console.log(a);
 
   const port = process.env.SERVER_PORT;
   app.listen(port, (err) => {
@@ -48,8 +50,6 @@ let startServer = async () => {
     }
     console.log(`server started on ${port}...`);
   });
-};
-startServer();
+})();
 
-
-//duplicate check 
+//duplicate check
