@@ -2,7 +2,7 @@ const express = require('express');
 const { createUser, userLogin } = require('../controllers/userController');
 const userRouter = express.Router();
 
-userRouter.route('/').post(createUser)
-userRouter.route('/login').post(userLogin)
+userRouter.post('/', createUser);
+userRouter.post('/login', userLogin);
 
 module.exports = userRouter;

@@ -36,10 +36,6 @@ const User = sequelize.define("User", {
       },
     },
   },
-  isAdmin: {
-    type: DataTypes.BOOLEAN,
-    defaultValue: false,
-  },
 });
 
 module.exports = User;

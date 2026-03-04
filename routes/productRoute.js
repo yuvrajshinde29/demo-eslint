@@ -1,9 +1,13 @@
 const express = require("express");
 const { createProduct, getProduct, getProducts, deleteProduct, updateProduct } = require("../controllers/productController");
+const { authMiddleware } = require("../middlewares/authMiddleware");
 const productRouter = express.Router();
 
-productRouter.route('/').post(createProduct).get(getProducts)
-productRouter.route('/:id').post(createProduct).get(getProduct).delete(deleteProduct).put(updateProduct)
+productRouter.post('/', authMiddleware, createProduct);
+productRouter.get('/', authMiddleware, getProducts);
+productRouter.get('/:id', authMiddleware, getProduct);
+productRouter.delete('/:id', authMiddleware, deleteProduct);
+productRouter.put('/:id', authMiddleware, updateProduct);
 
 module.exports = productRouter;
 
